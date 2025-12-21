@@ -26,7 +26,7 @@ import team.reborn.energy.api.base.SimpleEnergyStorage;
 import java.util.function.Consumer;
 
 public class EnergyIngotItem extends Item {
-    public static final SimpleEnergyStorage energyStorage = new SimpleEnergyStorage(250000, 1024, 512);
+//    public static final SimpleEnergyStorage energyStorage = new SimpleEnergyStorage(250000, 1024, 512);
 
     public EnergyIngotItem(Settings settings) {
         super(settings);
@@ -37,26 +37,26 @@ public class EnergyIngotItem extends Item {
         return true;
     }
 
-    @Override
-    public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, @Nullable EquipmentSlot slot) {
-        if(entity instanceof PlayerEntity player) {
-            if(player.getMainHandStack() == stack) {
-                EnergyStorage storage = EnergyStorage.ITEM.find(stack, null);
-                if (world.isDay()) {
-                    try (Transaction transaction = Transaction.openOuter()) {
-                        energyStorage.insert(96, transaction);
-                        transaction.commit();
-                    }
-                } else {
-                    try (Transaction transaction = Transaction.openOuter()) {
-                        energyStorage.insert(64, transaction);
-                        transaction.commit();
-                    }
-                }
-            }
-        }
-        super.inventoryTick(stack, world, entity, slot);
-    }
+//    @Override
+//    public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, @Nullable EquipmentSlot slot) {
+//        if(entity instanceof PlayerEntity player) {
+//            if(player.getMainHandStack() == stack) {
+//                EnergyStorage storage = EnergyStorage.ITEM.find(stack, null);
+//                if (world.isDay()) {
+//                    try (Transaction transaction = Transaction.openOuter()) {
+//                        energyStorage.insert(96, transaction);
+//                        transaction.commit();
+//                    }
+//                } else {
+//                    try (Transaction transaction = Transaction.openOuter()) {
+//                        energyStorage.insert(64, transaction);
+//                        transaction.commit();
+//                    }
+//                }
+//            }
+//        }
+//        super.inventoryTick(stack, world, entity, slot);
+//    }
 
     @Override
     public void postDamageEntity(ItemStack stack, LivingEntity target, LivingEntity attacker) {
@@ -121,7 +121,7 @@ public class EnergyIngotItem extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, TooltipDisplayComponent displayComponent, Consumer<Text> textConsumer, TooltipType type) {
-        textConsumer.accept(Text.literal(energyStorage.getAmount() + " J").formatted(Formatting.DARK_AQUA));
+//        textConsumer.accept(Text.literal(energyStorage.getAmount() + " J").formatted(Formatting.DARK_AQUA));
         super.appendTooltip(stack, context, displayComponent, textConsumer, type);
     }
 }
