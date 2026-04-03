@@ -1,4 +1,4 @@
-package net.cobra.moreores.screen;
+package net.cobra.moreores.client.gui.screen;
 
 import net.cobra.moreores.MoreOresModInitializer;
 import net.cobra.moreores.block.data.GemPurifierData;

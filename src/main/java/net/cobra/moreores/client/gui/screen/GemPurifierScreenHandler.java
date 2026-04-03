@@ -1,10 +1,12 @@
-package net.cobra.moreores.screen;
+package net.cobra.moreores.client.gui.screen;
 
 import net.cobra.moreores.block.ModBlocks;
 import net.cobra.moreores.block.data.GemPurifierData;
-import net.cobra.moreores.block.entity.GemPurifierBlockEntity;
+import net.cobra.moreores.block.entity.gem_polisher.GemPurifierBlockEntity;
 import net.cobra.moreores.item.ModItems;
 import net.cobra.moreores.registry.ModItemTags;
+import net.cobra.moreores.screen.EnergySlot;
+import net.cobra.moreores.screen.GemPurifierInputSlot;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -43,26 +45,15 @@ public class GemPurifierScreenHandler extends ScreenHandler implements ScreenHan
         this.propertyDelegate = propertyDelegate;
         this.blockEntity = (GemPurifierBlockEntity) blockEntity;
 
-        this.addSlot(new Slot(inventory, 0, 83, 13)); // Input
-        this.addSlot(new Slot(inventory, 1, 83, 61)); // Result
-        this.addSlot(new Slot(inventory, 2, 39, 36)); // Energy Input
-        this.addSlot(new Slot(inventory, 3, 150, 16));
-        this.addSlot(new Slot(inventory, 4, 150, 34));
-        this.addSlot(new Slot(inventory, 5, 150, 52));
-        this.addSlot(new Slot(inventory, 6, 150, 70));
-        this.addSlot(new Slot(inventory, 7, 132, 16));
-        this.addSlot(new Slot(inventory, 8, 132, 34));
-        this.addSlot(new Slot(inventory, 9, 132, 52));
-        this.addSlot(new Slot(inventory, 10, 132, 70));
-        this.addSlot(new Slot(inventory, 11, 114, 16));
-        this.addSlot(new Slot(inventory, 12, 114, 34));
-        this.addSlot(new Slot(inventory, 13, 114, 52));
-        this.addSlot(new Slot(inventory, 14, 114, 70));
+        this.addSlot(new GemPurifierInputSlot(inventory, 0, 79, 11)); // Input
+        this.addSlot(new Slot(inventory, 1, 79, 61)); // Result
+        this.addSlot(new EnergySlot(inventory, 2, 39, 36)); // Energy Input
+
+        addFirstAdditionalInventory(inventory);
+        addSecondAdditionalInventory(inventory);
 
         addPlayerGenericInventory(playerInventory);
         addPlayerHotbarInventory(playerInventory);
-
-//        addAdditionalSlots(inventory);
 
         addProperties(propertyDelegate);
     }
@@ -71,11 +62,10 @@ public class GemPurifierScreenHandler extends ScreenHandler implements ScreenHan
         return propertyDelegate.get(0) > 0;
     }
 
-
     public int progressGetter() {
-        int progress = this.propertyDelegate.get(0);
-        int maxProgress = this.propertyDelegate.get(1);  // Max Progress
-        int progressArrowSize = 26; // This is the width in pixels of your arrow
+        int progress = this.propertyDelegate.get(0); //Progress
+        int maxProgress = this.propertyDelegate.get(1); //Max Progress
+        int progressArrowSize = 27; //Height of progress arrow
 
         return maxProgress != 0 && progress != 0 ? progress * progressArrowSize/ maxProgress : 0;
     }
@@ -136,20 +126,6 @@ public class GemPurifierScreenHandler extends ScreenHandler implements ScreenHan
         return canUse(this.context, player, ModBlocks.GEM_PURIFIER_BLOCK);
     }
 
-//    private void addAdditionalSlots(Inventory inv) {
-//        int startIndex = 3;
-//        int startX = 150;
-//        int startY = 8;
-//        for (int row = 0; row < 4; row++) {
-//            for (int column = 0; column < 3; column++) {
-//                int index = startIndex + row + column * 3;
-//                int x = startX - column * 18;
-//                int y = startY + row * 18;
-//                this.addSlot(new Slot(inv, index, x, y));
-//            }
-//        }
-//    }
-
     @Override
     public void addPlayerGenericInventory(PlayerInventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
@@ -166,6 +142,18 @@ public class GemPurifierScreenHandler extends ScreenHandler implements ScreenHan
         }
     }
 
+    public void addFirstAdditionalInventory(Inventory playerInventory) {
+        for (int i = 0; i < 8; ++i) {
+            this.addSlot(new Slot(playerInventory, 3 + i, 26 + i * 18, 95));
+        }
+    }
+
+    public void addSecondAdditionalInventory(Inventory playerInventory) {
+        for (int i = 0; i < 4; ++i) {
+            this.addSlot(new Slot(playerInventory, 11 +  i, 179, 115 + i * 18));
+        }
+    }
+
     @Override
     public BlockEntity getBlockEntity(BlockPos pos, BlockState state, World world) {
         return this.blockEntity;
@@ -175,7 +163,7 @@ public class GemPurifierScreenHandler extends ScreenHandler implements ScreenHan
         return this.blockEntity.energyStorage.getAmount();
     }
 
-    public long getMaxEnergy() {
+    public long getEnergyCap() {
         return this.blockEntity.energyStorage.getCapacity();
     }
 

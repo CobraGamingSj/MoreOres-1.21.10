@@ -146,15 +146,7 @@ public class ModItems {
         return Registry.register(Registries.ITEM, getId(id), item);
     }
 
-//    public static final ComponentType<Long> ENERGY_COMPONENT =
-//            register("energy", builder -> builder.codec(Codec.LONG));
-//
-//    public static <T> ComponentType<T> register(String id, UnaryOperator<ComponentType.Builder<T>> builderOperator) {
-//        return (ComponentType)Registry.register(Registries.DATA_COMPONENT_TYPE, getId(id), ((ComponentType.Builder)builderOperator.apply(ComponentType.builder())).build());
-//    }
-
     public static void register() {
-        EnergyStorage.ITEM.registerForItems((itemStack, containerItemContext) -> EnergyIngotItem.energyStorage, ENERGY_INGOT);
         MoreOresModInitializer.LOGGER.info("Loading ModItems for " + MoreOresModInitializer.MOD_ID + " mod.");
     }
 }
