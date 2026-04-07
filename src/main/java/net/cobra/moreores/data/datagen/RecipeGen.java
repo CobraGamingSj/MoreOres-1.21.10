@@ -158,6 +158,24 @@ public class RecipeGen extends FabricRecipeProvider {
                         .criterion("has_ruby", conditionsFromTag(ModItemTags.RUBY_TOOL_MATERIALS))
                         .offerTo(exporter, getItemPath(ModItems.RUBY_HOE) + "_smithing");
 
+                SmithingTransformRecipeJsonBuilder.create(
+                                Ingredient.ofItem(ModItems.RUBY_UPGRADE_SMITHING_TEMPLATE),
+                                Ingredient.ofItem(Items.NETHERITE_SPEAR),
+                                this.ingredientFromTag(ModItemTags.RUBY_TOOL_MATERIALS),
+                                RecipeCategory.COMBAT, ModItems.RUBY_SPEAR
+                        )
+                        .criterion("has_ruby", conditionsFromTag(ModItemTags.RUBY_TOOL_MATERIALS))
+                        .offerTo(exporter, getItemPath(ModItems.RUBY_SPEAR) + "_smithing");
+
+                SmithingTransformRecipeJsonBuilder.create(
+                                Ingredient.ofItem(ModItems.RUBY_UPGRADE_SMITHING_TEMPLATE),
+                                Ingredient.ofItem(Items.NETHERITE_NAUTILUS_ARMOR),
+                                this.ingredientFromTag(ModItemTags.RUBY_TOOL_MATERIALS),
+                                RecipeCategory.COMBAT, ModItems.RUBY_NAUTILUS_ARMOR
+                        )
+                        .criterion("has_ruby", conditionsFromTag(ModItemTags.RUBY_TOOL_MATERIALS))
+                        .offerTo(exporter, getItemPath(ModItems.RUBY_NAUTILUS_ARMOR) + "_smithing");
+
                 offerSmithingTrimRecipe(ModItems.GUARDIAN_ARMOR_TRIM_SMITHING_TEMPLATE,
                         ModArmorTrimPatterns.GUARDIAN, RegistryKey.of(RegistryKeys.RECIPE, Identifier.ofVanilla(getItemPath(ModItems.GUARDIAN_ARMOR_TRIM_SMITHING_TEMPLATE) + "_smithing_trim")));
 
@@ -213,67 +231,67 @@ public class RecipeGen extends FabricRecipeProvider {
                                 Ingredient.ofItem(ModItems.RAW_RUBY), new ItemStack(ModItems.RUBY), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_RUBY), conditionsFromItem(ModItems.RAW_RUBY))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.RUBY) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.RUBY));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_SAPPHIRE), new ItemStack(ModItems.SAPPHIRE), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_SAPPHIRE), conditionsFromItem(ModItems.RAW_SAPPHIRE))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.SAPPHIRE) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.SAPPHIRE));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_GREEN_SAPPHIRE), new ItemStack(ModItems.GREEN_SAPPHIRE), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_GREEN_SAPPHIRE), conditionsFromItem(ModItems.RAW_GREEN_SAPPHIRE))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.GREEN_SAPPHIRE) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.GREEN_SAPPHIRE));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_BLUE_GARNET), new ItemStack(ModItems.BLUE_GARNET), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_BLUE_GARNET), conditionsFromItem(ModItems.RAW_BLUE_GARNET))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.BLUE_GARNET) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.BLUE_GARNET));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_PINK_GARNET), new ItemStack(ModItems.PINK_GARNET), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_PINK_GARNET), conditionsFromItem(ModItems.RAW_PINK_GARNET))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.PINK_GARNET) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.PINK_GARNET));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_GREEN_GARNET), new ItemStack(ModItems.GREEN_GARNET), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_GREEN_GARNET), conditionsFromItem(ModItems.RAW_GREEN_GARNET))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.GREEN_GARNET) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.GREEN_GARNET));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_TOPAZ), new ItemStack(ModItems.TOPAZ), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_TOPAZ), conditionsFromItem(ModItems.RAW_TOPAZ))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.TOPAZ) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.TOPAZ));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_WHITE_TOPAZ), new ItemStack(ModItems.WHITE_TOPAZ), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_WHITE_TOPAZ), conditionsFromItem(ModItems.RAW_WHITE_TOPAZ))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.WHITE_TOPAZ) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.WHITE_TOPAZ));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_PERIDOT), new ItemStack(ModItems.PERIDOT), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_PERIDOT), conditionsFromItem(ModItems.RAW_PERIDOT))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.PERIDOT) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.PERIDOT));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_JADE), new ItemStack(ModItems.JADE), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_JADE), conditionsFromItem(ModItems.RAW_JADE))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.JADE) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.JADE));
 
                 createGemPolishing(
                                 Ingredient.ofItems(ModItems.RAW_PYROPE), new ItemStack(ModItems.PYROPE), RecipeCategory.MISC
                         )
                         .criterion(hasItem(ModItems.RAW_PYROPE), conditionsFromItem(ModItems.RAW_PYROPE))
-                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.PYROPE) + "_polishing")));
+                        .offerTo(exporter, getRecipeName(ModItems.PYROPE));
 
                 createShaped(RecipeCategory.MISC, ModItems.RADIANT, 1)
                         .pattern("aaa")
@@ -443,6 +461,26 @@ public class RecipeGen extends FabricRecipeProvider {
                         .criterion(hasItem(ModItems.RUBY), conditionsFromItem(ModItems.RUBY))
                         .criterion(hasItem(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE), conditionsFromItem(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE))
                         .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.RUBY_UPGRADE_SMITHING_TEMPLATE))));
+
+                createShaped(RecipeCategory.COMBAT, ModItems.SAPPHIRE_SPEAR, 1)
+                        .pattern("bbb")
+                        .pattern("bab")
+                        .pattern("bbb")
+                        .input('a', ModItems.RUBY_SPEAR)
+                        .input('b', ModItems.SAPPHIRE)
+                        .criterion(hasItem(ModItems.RUBY_SPEAR), conditionsFromItem(ModItems.RUBY_SPEAR))
+                        .criterion(hasItem(ModItems.SAPPHIRE), conditionsFromItem(ModItems.SAPPHIRE))
+                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.SAPPHIRE_SPEAR))));
+
+                createShaped(RecipeCategory.COMBAT, ModItems.SAPPHIRE_NAUTILUS_ARMOR, 1)
+                        .pattern("bbb")
+                        .pattern("bab")
+                        .pattern("bbb")
+                        .input('a', ModItems.RUBY_NAUTILUS_ARMOR)
+                        .input('b', ModItems.SAPPHIRE)
+                        .criterion(hasItem(ModItems.RUBY_NAUTILUS_ARMOR), conditionsFromItem(ModItems.RUBY_NAUTILUS_ARMOR))
+                        .criterion(hasItem(ModItems.SAPPHIRE), conditionsFromItem(ModItems.SAPPHIRE))
+                        .offerTo(exporter, RegistryKey.of(RegistryKeys.RECIPE, Identifier.of(getRecipeName(ModItems.SAPPHIRE_NAUTILUS_ARMOR))));
             }
         };
     }

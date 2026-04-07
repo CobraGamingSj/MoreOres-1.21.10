@@ -1,13 +1,11 @@
 package net.cobra.moreores.item;
 
-import com.mojang.serialization.Codec;
 import net.cobra.moreores.MoreOresModInitializer;
 import net.cobra.moreores.block.ModBlocks;
 import net.cobra.moreores.block.jukebox.ModJukeboxSongs;
 import net.cobra.moreores.component.type.ModConsumableComponents;
 import net.cobra.moreores.item.equipment.ModArmorMaterials;
 import net.cobra.moreores.item.equipment.trim.ModArmorTrimMaterials;
-import net.minecraft.component.ComponentType;
 import net.minecraft.item.*;
 import net.minecraft.item.equipment.EquipmentType;
 import net.minecraft.registry.Registries;
@@ -15,11 +13,9 @@ import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Rarity;
-import team.reborn.energy.api.EnergyStorage;
-
-import java.util.function.UnaryOperator;
 
 import static net.cobra.moreores.MoreOresModInitializer.getId;
+import static net.cobra.moreores.MoreOresModInitializer.setRegistryKey;
 
 public class ModItems {
 
@@ -84,6 +80,9 @@ public class ModItems {
     public static final Item RUBY_SHOVEL = register("ruby_shovel", new ShovelItem(ModToolMaterials.RUBY,  2.5F, -3.0F, new Item.Settings().fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("ruby_shovel")))));
     public static final Item RUBY_AXE = register("ruby_axe", new AxeItem(ModToolMaterials.RUBY,  6.0F, -2.1F, new Item.Settings().fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("ruby_axe")))));
     public static final Item RUBY_HOE = register("ruby_hoe", new HoeItem(ModToolMaterials.RUBY,  -5.0F, 0.0F, new Item.Settings().fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("ruby_hoe")))));
+    public static final Item RUBY_SPEAR = register("ruby_spear", new Item(new Item.Settings().spear(ModToolMaterials.RUBY,  1.2F, 1.3F, 0.35F,
+                    2.0F, 6.5F, 5.0F, 5.1F, 8.0F, 4.6F)
+            .fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("ruby_spear")))));
 
 
     //Ruby Armor
@@ -103,9 +102,13 @@ public class ModItems {
             "ruby_boots",
             new Item(new Item.Settings().armor(ModArmorMaterials.RUBY, EquipmentType.BOOTS).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("ruby_boots"))))
     );
+    public static final Item RUBY_NAUTILUS_ARMOR = register(
+            "ruby_nautilus_armor",
+            new Item(new Item.Settings().nautilusArmor(ModArmorMaterials.RUBY).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("ruby_nautilus_armor"))))
+    );
 
 
-    // Sapphire Armor
+//    Sapphire Armor
     public static final Item SAPPHIRE_HELMET = register(
             "sapphire_helmet",
             new Item(new Item.Settings().armor(ModArmorMaterials.SAPPHIRE, EquipmentType.HELMET).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_helmet"))))
@@ -122,25 +125,57 @@ public class ModItems {
             "sapphire_boots",
             new Item(new Item.Settings().armor(ModArmorMaterials.SAPPHIRE, EquipmentType.BOOTS).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_boots"))))
     );
+    public static final Item SAPPHIRE_NAUTILUS_ARMOR = register(
+            "sapphire_nautilus_armor",
+            new Item(new Item.Settings().nautilusArmor(ModArmorMaterials.SAPPHIRE).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_nautilus_armor"))))
+    );
 
 
-    //    Sapphire Tools & Weapons
+//     Radiant Armor
+    public static final Item RADIANT_HELMET = register(
+      "radiant_helmet",
+      new Item(new Item.Settings().armor(ModArmorMaterials.RADIANT, EquipmentType.HELMET).fireproof().registryKey(setRegistryKey("radiant_helmet")))
+    );
+    public static final Item RADIANT_CHESTPLATE = register(
+            "radiant_chestplate",
+            new Item(new Item.Settings().armor(ModArmorMaterials.RADIANT, EquipmentType.CHESTPLATE).fireproof().registryKey(setRegistryKey("radiant_chestplate")))
+    );
+    public static final Item RADIANT_LEGGINGS = register(
+            "radiant_leggings",
+            new Item(new Item.Settings().armor(ModArmorMaterials.RADIANT, EquipmentType.LEGGINGS).fireproof().registryKey(setRegistryKey("radiant_leggings")))
+    );
+    public static final Item RADIANT_BOOTS = register(
+            "radiant_boots",
+            new Item(new Item.Settings().armor(ModArmorMaterials.RADIANT, EquipmentType.BOOTS).fireproof().registryKey(setRegistryKey("radiant_boots")))
+    );
+
+
+    //Sapphire Tools & Weapons
     public static final Item SAPPHIRE_SWORD = register("sapphire_sword", new Item(new Item.Settings().sword(ModToolMaterials.SAPPHIRE,  8, -2.0f).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_sword")))));
     public static final Item SAPPHIRE_PICKAXE = register("sapphire_pickaxe", new Item(new Item.Settings().pickaxe(ModToolMaterials.SAPPHIRE,  4, -3.0f).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_pickaxe")))));
     public static final Item SAPPHIRE_AXE = register("sapphire_axe", new AxeItem(ModToolMaterials.SAPPHIRE,  8, -2.0f, new Item.Settings().fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_axe")))));
     public static final Item SAPPHIRE_HOE = register("sapphire_hoe", new HoeItem(ModToolMaterials.SAPPHIRE,  4, -3.0f, new Item.Settings().fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_hoe")))));
     public static final Item SAPPHIRE_SHOVEL = register("sapphire_shovel", new ShovelItem(ModToolMaterials.SAPPHIRE,  3.5F, -3.0F, new Item.Settings().fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_shovel")))));
+    public static final Item SAPPHIRE_SPEAR = register("sapphire_spear", new Item(new Item.Settings().spear(ModToolMaterials.SAPPHIRE, 1.25F, 1.4F,
+            0.3F, 1.5F, 6.0F, 4.5F, 5.1F, 7.65F, 4.6F).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_spear")))));
 
 
     //    Radiant Tools & Weapons
-    public static final Item RADIANT_SWORD = register("radiant_sword", new Item(new Item.Settings().sword(ModToolMaterials.RADIANT,  32, -1.0f).rarity(Rarity.EPIC).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("radiant_sword")))));
+    public static final Item RADIANT_SWORD = register(
+            "radiant_sword",
+            new Item(new Item.Settings().sword(ModToolMaterials.RADIANT,  32, -1.0f).rarity(Rarity.EPIC).fireproof().registryKey(setRegistryKey("radiant_sword")))
+    );
+    public static final Item RADIANT_PICKAXE = register(
+            "radiant_pickaxe",
+            new Item(new Item.Settings().pickaxe(ModToolMaterials.RADIANT, 20, -1.5F).rarity(Rarity.EPIC).fireproof().registryKey(setRegistryKey("radiant_pickaxe")))
+    );
 
 
     //    Smithing Templates
     public static final Item RUBY_UPGRADE_SMITHING_TEMPLATE = register("ruby_upgrade_smithing_template", ModSmithingTemplateItem.createRubyUpgrade(new Item.Settings().rarity(Rarity.UNCOMMON).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("ruby_upgrade_smithing_template")))));
     public static final Item RADIANT_UPGRADE_SMITHING_TEMPLATE = register("radiant_upgrade_smithing_template", ModSmithingTemplateItem.createRadiantUpgrade(new Item.Settings().rarity(Rarity.UNCOMMON).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("radiant_upgrade_smithing_template")))));
     public static final Item GUARDIAN_ARMOR_TRIM_SMITHING_TEMPLATE = register("guardian_armor_trim_smithing_template",
-            SmithingTemplateItem.of(new Item.Settings().rarity(Rarity.RARE).registryKey(MoreOresModInitializer.setRegistryKey("guardian_armor_trim_smithing_template"))));
+            SmithingTemplateItem.of(new Item.Settings().rarity(Rarity.RARE).registryKey(setRegistryKey("guardian_armor_trim_smithing_template"))));
 
     public static Item register(String id, Item item) {
         return Registry.register(Registries.ITEM, getId(id), item);
