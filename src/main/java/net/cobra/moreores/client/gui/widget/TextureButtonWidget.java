@@ -30,7 +30,7 @@ public class TextureButtonWidget extends ButtonWidget {
     }
 
     @Override
-    protected void drawIcon(DrawContext context, int mouseX, int mouseY, float deltaTicks) {
+    protected void renderWidget(DrawContext context, int mouseX, int mouseY, float deltaTicks) {
         context.drawTexture(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), 0, 0, this.getWidth(), this.getHeight(), 32, 32);
         context.drawStrokedRectangle(getX(), getY(), 32, 32, Colors.DARK_GRAY);
         if(isHovered()) {
