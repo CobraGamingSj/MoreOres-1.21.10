@@ -2,6 +2,7 @@ package net.cobra.moreores.block.entity.gem_polisher;
 
 import net.cobra.moreores.block.GemPurifierBlock;
 import net.cobra.moreores.block.ModBlocks;
+import net.cobra.moreores.block.data.GemPurifierSynchronizer;
 import net.cobra.moreores.block.data.GemPurifierEnergyData;
 import net.cobra.moreores.block.data.GemPurifierFluidData;
 import net.cobra.moreores.block.entity.ImplementedInventory;
@@ -9,6 +10,7 @@ import net.cobra.moreores.block.entity.ModBlockEntityType;
 import net.cobra.moreores.block.entity.TickableBlockEntity;
 import net.cobra.moreores.client.gui.screen.GemPurifierScreenHandler;
 import net.cobra.moreores.item.ModItems;
+import net.cobra.moreores.item.util.GemType;
 import net.cobra.moreores.recipe.GemPurifierRecipe;
 import net.cobra.moreores.recipe.input.GemPurifyingRecipeInput;
 import net.cobra.moreores.registry.ModItemTags;
@@ -53,11 +55,12 @@ import team.reborn.energy.api.base.SimpleEnergyStorage;
 
 import java.util.Optional;
 
-public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory, ImplementedInventory, TickableBlockEntity {
+public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScreenHandlerFactory<GemPurifierSynchronizer>, ImplementedInventory, TickableBlockEntity {
     private final DefaultedList<ItemStack> inventory = DefaultedList.ofSize(16, ItemStack.EMPTY);
     private PolishingState polishingState = PolishingState.IDLE;
     private EnergyState energyState = EnergyState.IDLE;
     private WaterFluidState waterState = WaterFluidState.IDLE;
+    private GemType gemType = GemType.EMPTY;
 
     public final SimpleEnergyStorage energyStorage = new SimpleEnergyStorage(10_000_000, 192000, 640000) {
         @Override
@@ -102,7 +105,7 @@ public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScree
     protected final PropertyDelegate propertyDelegate;
     private int initialProgress = 0;
     private int maxProgressTick = 384;
-    private final ServerRecipeManager.MatchGetter<GemPurifyingRecipeInput, GemPurifierRecipe> matchGetter = ServerRecipeManager.createCachedMatchGetter(GemPurifierRecipe.Type.GEM_POLISHING);
+    private final ServerRecipeManager.MatchGetter<GemPurifyingRecipeInput, GemPurifierRecipe> matchGetter = ServerRecipeManager.createCachedMatchGetter(GemPurifierRecipe.Type.INSTANCE);
 
     public GemPurifierBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityType.GEM_PURIFIER_BLOCK_ENTITY, pos, state);
@@ -170,6 +173,7 @@ public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScree
         view.putNullable("PolishingState", PolishingState.CODEC, polishingState);
         view.putNullable("EnergyState", EnergyState.CODEC, energyState);
         view.putNullable("WaterFluidState", WaterFluidState.CODEC, waterState);
+        view.putNullable("GemType", GemType.CODEC, gemType);
     }
 
     @Override
@@ -183,6 +187,7 @@ public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScree
         polishingState = view.read("PolishingState", PolishingState.CODEC).orElse(PolishingState.IDLE);
         energyState = view.read("EnergyState", EnergyState.CODEC).orElse(EnergyState.IDLE);
         waterState = view.read("WaterFluidState", WaterFluidState.CODEC).orElse(WaterFluidState.IDLE);
+        gemType = view.read("GemType", GemType.CODEC).orElse(GemType.EMPTY);
     }
 
     @Override
@@ -219,8 +224,8 @@ public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScree
 
 
     @Override
-    public GemPurifierEnergyData getScreenOpeningData(ServerPlayerEntity serverPlayerEntity) {
-        return new GemPurifierEnergyData(energyAmount(), this.pos);
+    public GemPurifierSynchronizer getScreenOpeningData(ServerPlayerEntity serverPlayerEntity) {
+        return new GemPurifierSynchronizer(energyAmount(), this.fluidStorage.variant, this.fluidStorage.amount, this.pos);
     }
 
     @Override
@@ -236,6 +241,30 @@ public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScree
                     stack.isIn(ModItemTags.GEMSTONE);
             default -> false;
         };
+    }
+
+    public GemType detectGem(ItemStack stack) {
+        if (stack.isOf(ModItems.RUBY) || stack.isOf(ModBlocks.RUBY_BLOCK.asItem())) return GemType.RUBY;
+        if (stack.isOf(ModItems.SAPPHIRE) || stack.isOf(ModBlocks.SAPPHIRE_BLOCK.asItem())) return GemType.SAPPHIRE;
+        if (stack.isOf(ModItems.GREEN_SAPPHIRE) || stack.isOf(ModBlocks.GREEN_SAPPHIRE_ORE.asItem())) return GemType.GREEN_SAPPHIRE;
+        if (stack.isOf(ModItems.BLUE_GARNET) || stack.isOf(ModBlocks.BLUE_GARNET_BLOCK.asItem())) return GemType.BLUE_GARNET;
+        if (stack.isOf(ModItems.PINK_GARNET) || stack.isOf(ModBlocks.PINK_GARNET_BLOCK.asItem())) return GemType.PINK_GARNET;
+        if (stack.isOf(ModItems.GREEN_GARNET) || stack.isOf(ModBlocks.GREEN_GARNET_BLOCK.asItem())) return GemType.GREEN_GARNET;
+        if (stack.isOf(ModItems.KYAWTHUITE) || stack.isOf(ModBlocks.KYAWTHUITE_BLOCK.asItem())) return GemType.KYAWTHUITE;
+        if (stack.isOf(ModItems.TOPAZ) || stack.isOf(ModBlocks.TOPAZ_BLOCK.asItem())) return GemType.TOPAZ;
+        if (stack.isOf(ModItems.WHITE_TOPAZ) || stack.isOf(ModBlocks.WHITE_TOPAZ_BLOCK.asItem())) return GemType.WHITE_TOPAZ;
+        if (stack.isOf(ModItems.PERIDOT) || stack.isOf(ModBlocks.PERIDOT_BLOCK.asItem())) return GemType.PERIDOT;
+        if (stack.isOf(ModItems.JADE) || stack.isOf(ModBlocks.JADE_BLOCK.asItem())) return GemType.JADE;
+        if (stack.isOf(ModItems.PYROPE) || stack.isOf(ModBlocks.PYROPE_BLOCK.asItem())) return GemType.PYROPE;
+        return GemType.EMPTY;
+    }
+
+    public GemType getGem() {
+        return detectGem(resultStack());
+    }
+
+    public void setGem(GemType gemType) {
+        this.gemType = gemType;
     }
 
     @Override
@@ -257,7 +286,15 @@ public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScree
             return;
         }
 
-        changeStateAtEnergyAmount();
+        GemType newGem = getGem();
+
+        if (newGem != this.gemType) {
+            setGem(newGem);
+
+            world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+        }
+
+        changeState();
 
         if(polishingState == PolishingState.RUNNING) {
             energyState = EnergyState.EXTRACTING;
@@ -303,11 +340,14 @@ public class GemPurifierBlockEntity extends BlockEntity implements ExtendedScree
         markDirty(world, pos, state);
     }
 
-    private void changeStateAtEnergyAmount() {
-        if (this.energyStorage.amount > 0 && !getCachedState().get(GemPurifierBlock.HAS_ENERGY)) {
-            world.setBlockState(pos, getCachedState().with(GemPurifierBlock.HAS_ENERGY, true), Block.NOTIFY_ALL);
-        } else if (this.energyStorage.amount == 0 && getCachedState().get(GemPurifierBlock.HAS_ENERGY)) {
-            world.setBlockState(pos, getCachedState().with(GemPurifierBlock.HAS_ENERGY, false), Block.NOTIFY_ALL);
+    private void changeState() {
+        BlockState state = getCachedState();
+
+        state = state.with(GemPurifierBlock.IS_POLISHING, getGem());
+
+
+        if(state != getCachedState()) {
+            world.setBlockState(pos, state, Block.NOTIFY_ALL);
         }
     }
 

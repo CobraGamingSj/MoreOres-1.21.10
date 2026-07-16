@@ -45,6 +45,8 @@ public class ModItems {
     public static final Item RAW_BLUE_GARNET = register("raw_blue_garnet", new Item(new Item.Settings().fireproof().rarity(Rarity.RARE).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("raw_blue_garnet")))));
     public static final Item GREEN_GARNET = register("green_garnet", new Item(new Item.Settings().fireproof().trimMaterial(ModArmorTrimMaterials.GREEN_GARNET).rarity(Rarity.RARE).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("green_garnet")))));
     public static final Item RAW_GREEN_GARNET = register("raw_green_garnet", new Item(new Item.Settings().fireproof().rarity(Rarity.RARE).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("raw_green_garnet")))));
+    public static final Item KYAWTHUITE = register("kyawthuite", new Item(new Item.Settings().fireproof().trimMaterial(ModArmorTrimMaterials.KYAWTHUITE).rarity(Rarity.RARE).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("kyawthuite")))));
+    public static final Item RAW_KYAWTHUITE = register("raw_kyawthuite", new Item(new Item.Settings().fireproof().rarity(Rarity.RARE).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("raw_kyawthuite")))));
     public static final Item TOPAZ = register("topaz", new Item(new Item.Settings().fireproof().trimMaterial(ModArmorTrimMaterials.TOPAZ).rarity(Rarity.RARE).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("topaz")))));
     public static final Item RAW_TOPAZ = register("raw_topaz", new Item(new Item.Settings().fireproof().rarity(Rarity.RARE).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("raw_topaz")))));
     public static final Item PERIDOT = register("peridot", new Item(new Item.Settings().fireproof().trimMaterial(ModArmorTrimMaterials.PERIDOT).rarity(Rarity.RARE).registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("peridot")))));
@@ -101,7 +103,7 @@ public class ModItems {
     );
 
 
-//    Sapphire Armor
+    //    Sapphire Armor
     public static final Item SAPPHIRE_HELMET = register(
             "sapphire_helmet",
             new Item(new Item.Settings().armor(ModArmorMaterials.SAPPHIRE, EquipmentType.HELMET).fireproof().registryKey(RegistryKey.of(RegistryKeys.ITEM, getId("sapphire_helmet"))))
@@ -120,10 +122,10 @@ public class ModItems {
     );
 
 
-//     Radiant Armor
+    //     Radiant Armor
     public static final Item RADIANT_HELMET = register(
-      "radiant_helmet",
-      new Item(new Item.Settings().armor(ModArmorMaterials.RADIANT, EquipmentType.HELMET).fireproof().registryKey(setRegistryKey("radiant_helmet")))
+            "radiant_helmet",
+            new Item(new Item.Settings().armor(ModArmorMaterials.RADIANT, EquipmentType.HELMET).fireproof().registryKey(setRegistryKey("radiant_helmet")))
     );
     public static final Item RADIANT_CHESTPLATE = register(
             "radiant_chestplate",

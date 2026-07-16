@@ -1,20 +1,22 @@
+
 package net.cobra.moreores.block;
 
 import com.mojang.serialization.MapCodec;
 import net.cobra.moreores.MoreOresModInitializer;
-import net.cobra.moreores.block.entity.TickableBlockEntity;
 import net.cobra.moreores.block.entity.gem_polisher.GemPurifierBlockEntity;
-import net.cobra.moreores.item.ModItems;
-import net.cobra.moreores.registry.ModItemTags;
+import net.cobra.moreores.block.entity.TickableBlockEntity;
+import net.cobra.moreores.item.util.GemType;
+import net.cobra.moreores.block.data.GemPurifierBlockData;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.util.Window;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.screen.NamedScreenHandlerFactory;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
@@ -31,12 +33,13 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import net.minecraft.world.block.WireOrientation;
 import org.jetbrains.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
 
 public class GemPurifierBlock extends BlockWithEntity implements BlockEntityProvider {
     private static final VoxelShape SHAPE = Block.createCuboidShape(0, 0, 0, 16, 14, 16);
     public static final EnumProperty<Direction> FACING = Properties.HORIZONTAL_FACING;
     public static final BooleanProperty REDSTONE_POWERED = BooleanProperty.of("redstone_powered");
-    public static final BooleanProperty HAS_ENERGY = BooleanProperty.of("has_energy");
+    public static final EnumProperty<GemType> IS_POLISHING = EnumProperty.of("is_polishing", GemType.class);
     public static final MapCodec<GemPurifierBlock> CODEC = GemPurifierBlock.createCodec(GemPurifierBlock::new);
 
     @Override
@@ -52,7 +55,7 @@ public class GemPurifierBlock extends BlockWithEntity implements BlockEntityProv
     @Override
     public @Nullable BlockState getPlacementState(ItemPlacementContext ctx) {
         return this.getDefaultState().with(FACING, ctx.getHorizontalPlayerFacing().rotateYClockwise()).with(REDSTONE_POWERED, ctx.getWorld().isReceivingRedstonePower(ctx.getBlockPos()))
-                .with(HAS_ENERGY, false);
+                .with(IS_POLISHING, GemType.EMPTY);
     }
 
     @Override
@@ -95,69 +98,34 @@ public class GemPurifierBlock extends BlockWithEntity implements BlockEntityProv
 
     @Override
     protected void scheduledTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
+        BlockState newState = state;
+
         if(state.get(REDSTONE_POWERED) && !world.isReceivingRedstonePower(pos)) {
-            world.setBlockState(pos, state.cycle(REDSTONE_POWERED), Block.NOTIFY_LISTENERS);
+            newState = newState.with(REDSTONE_POWERED, false);
         }
+
+        if(world.getBlockEntity(pos) instanceof GemPurifierBlockEntity be) {
+            newState = newState.with(IS_POLISHING, be.getGem());
+        }
+
+        world.setBlockState(pos, newState, Block.NOTIFY_ALL);
     }
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-
-        if(MinecraftClient.getInstance().isAltPressed()) {
-
-            ItemStack heldStack = player.getStackInHand(Hand.MAIN_HAND);
-
-            if(!heldStack.isEmpty() && world.getBlockEntity(pos) instanceof GemPurifierBlockEntity be) {
-                ItemStack energyStack = be.getStack(GemPurifierBlockEntity.ENERGY_SOURCE_SLOT);
-                ItemStack fluidStack = be.getStack(GemPurifierBlockEntity.WATER_SOURCE_SLOT);
-                ItemStack inputStack = be.getStack(GemPurifierBlockEntity.INGREDIENT_SLOT);
-
-                if(!world.isClient()) {
-                    if((heldStack.getItem() == ModItems.ENERGY_INGOT || heldStack.getItem() == ModBlocks.ENERGY_BLOCK.asItem())) {
-                        if(energyStack.isEmpty()) {
-                            be.setStack(GemPurifierBlockEntity.ENERGY_SOURCE_SLOT, heldStack.copyWithCount(heldStack.getCount()));
-                            heldStack.decrement(heldStack.getCount());
-                        } else if (ItemStack.areItemsEqual(energyStack, heldStack) && energyStack.getCount() < energyStack.getMaxCount()) {
-                            energyStack.increment(heldStack.getCount());
-                            heldStack.decrement(heldStack.getCount());
-                            be.markDirty();
-                        }
-                    }
-
-                    if(heldStack.isOf(Items.WATER_BUCKET)) {
-                        if(fluidStack.isEmpty()) {
-                            be.setStack(GemPurifierBlockEntity.WATER_SOURCE_SLOT, heldStack.copy());
-                            heldStack.decrement(1);
-                        } else if (ItemStack.areItemsEqual(fluidStack, heldStack)) {
-                            fluidStack.increment(heldStack.getCount());
-                            heldStack.decrement(heldStack.getCount());
-                            be.markDirty();
-                        }
-                    }
-
-                    if(heldStack.isIn(ModItemTags.RAW_GEMSTONE)) {
-                        if(inputStack.isEmpty()) {
-                            be.setStack(GemPurifierBlockEntity.INGREDIENT_SLOT, heldStack.copyWithCount(heldStack.getCount()));
-                            heldStack.decrement(heldStack.getCount());
-                        } else if (ItemStack.areItemsEqual(inputStack, heldStack)) {
-                            inputStack.increment(heldStack.getCount());
-                            heldStack.decrement(heldStack.getCount());
-                            be.markDirty();
-                        }
-                    }
-                }
-                return ActionResult.SUCCESS;
+        if(world.isClient()) {
+            Window handle = MinecraftClient.getInstance().getWindow();
+            boolean alt = InputUtil.isKeyPressed(handle, GLFW.GLFW_KEY_LEFT_ALT);
+            if(alt) {
+                ClientPlayNetworking.send(new GemPurifierBlockData(GLFW.GLFW_KEY_LEFT_ALT, pos));
+                return ActionResult.CONSUME;
             }
-        }
-
-        if(!world.isClient()){
+        } else {
             NamedScreenHandlerFactory screenHandlerFactory = ((GemPurifierBlockEntity) world.getBlockEntity(pos));
-
             if (screenHandlerFactory != null) {
                 player.openHandledScreen(screenHandlerFactory);
             }
         }
-
         return ActionResult.SUCCESS;
     }
 
@@ -181,6 +149,6 @@ public class GemPurifierBlock extends BlockWithEntity implements BlockEntityProv
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(FACING);
         builder.add(REDSTONE_POWERED);
-        builder.add(HAS_ENERGY);
+        builder.add(IS_POLISHING);
     }
 }

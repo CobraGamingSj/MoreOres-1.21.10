@@ -1,5 +1,7 @@
 package net.cobra.moreores.item;
 
+import net.cobra.moreores.item.data.EnergyIngotC2SPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.EntityType;
@@ -37,7 +39,6 @@ public class EnergyIngotItem extends Item {
         World world = attacker.getEntityWorld();
 
         if(!world.isClient()) {
-
             if(!attacker.isInCreativeMode()) {
                 if (stack.getDamage() < stack.getMaxDamage()) {
                     stack.setDamage(stack.getDamage() + 1);
@@ -61,8 +62,14 @@ public class EnergyIngotItem extends Item {
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
+        if(world.isClient()) {
+            if(hand == Hand.OFF_HAND && MinecraftClient.getInstance().isCtrlPressed()) {
+                ClientPlayNetworking.send(new EnergyIngotC2SPayload());
+            }
+            return ActionResult.CONSUME;
+        }
 
-        if (!world.isClient() && hand == Hand.MAIN_HAND) {
+        if (hand == Hand.MAIN_HAND) {
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.INSTANT_HEALTH, 9600, 4, false, false, false));
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.HEALTH_BOOST, 9600, 4, false, false, false));
             user.addStatusEffect(new StatusEffectInstance(StatusEffects.RESISTANCE, 9600, 4, false, false, false));
@@ -74,28 +81,10 @@ public class EnergyIngotItem extends Item {
                     stack.setDamage(stack.getDamage() + 1);
                 }
             }
-        } else if(!world.isClient() && hand == Hand.OFF_HAND && MinecraftClient.getInstance().isCtrlPressed()) {
-            EntityType<LightningEntity> lightningType = EntityType.LIGHTNING_BOLT;
-            LightningEntity lightning = new LightningEntity(lightningType, world);
-            lightning.setPos(user.getX(), user.getY(), user.getZ());
-            world.spawnEntity(lightning);
-
-            user.addStatusEffect(new StatusEffectInstance(StatusEffects.POISON, 60));
-            user.addStatusEffect(new StatusEffectInstance(StatusEffects.INSTANT_DAMAGE, 60));
-            user.clearStatusEffects();
-            world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_BEACON_DEACTIVATE, SoundCategory.PLAYERS, 2.0f, 1.0f);
-        }
-
-        if(!world.isClient() && hand == Hand.MAIN_HAND) {
             world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_BEACON_ACTIVATE, SoundCategory.PLAYERS, 2.0f, 1.0f);
+            return ActionResult.SUCCESS;
         }
 
         return super.use(world, user, hand);
-    }
-
-    @Override
-    public void appendTooltip(ItemStack stack, TooltipContext context, TooltipDisplayComponent displayComponent, Consumer<Text> textConsumer, TooltipType type) {
-//        textConsumer.accept(Text.literal(energyStorage.getAmount() + " J").formatted(Formatting.DARK_AQUA));
-        super.appendTooltip(stack, context, displayComponent, textConsumer, type);
     }
 }

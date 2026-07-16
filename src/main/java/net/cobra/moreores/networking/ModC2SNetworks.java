@@ -1,9 +1,11 @@
 package net.cobra.moreores.networking;
 
 import net.cobra.moreores.MoreOresModInitializer;
+import net.cobra.moreores.block.data.GemPurifierBlockData;
 import net.cobra.moreores.block.data.GemPurifierButtonClick;
 import net.cobra.moreores.block.data.PolishingStateData;
 import net.cobra.moreores.block.entity.gem_polisher.GemPurifierBlockEntity;
+import net.cobra.moreores.item.data.EnergyIngotC2SPayload;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.util.math.BlockPos;
 
@@ -13,6 +15,8 @@ public class ModC2SNetworks {
 
     public static void registerServerC2S(){
         ServerPlayNetworking.registerGlobalReceiver(GemPurifierButtonClick.ID, GemPurifierButtonClick::handle);
+        ServerPlayNetworking.registerGlobalReceiver(GemPurifierBlockData.ID, GemPurifierBlockData::handle);
+        ServerPlayNetworking.registerGlobalReceiver(EnergyIngotC2SPayload.ID, EnergyIngotC2SPayload::handle);
         ServerPlayNetworking.registerGlobalReceiver(PolishingStateData.ID, ((payload, context) -> {
             BlockPos pos = payload.pos();
             String action = payload.action();
