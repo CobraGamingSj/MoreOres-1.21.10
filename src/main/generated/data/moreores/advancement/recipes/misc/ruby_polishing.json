@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "moreores:raw_ruby"
+            "items": "moreores:ruby"
           }
         ]
       },

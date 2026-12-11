@@ -18,13 +18,13 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "net.cobra.moreores.MoreOresModInitializer"
+      "org.cobra.moreores.MoreOresModInitializer"
     ],
     "client": [
-      "net.cobra.moreores.client.MoreOresClientModInitializer"
+      "org.cobra.moreores.client.MoreOresClientModInitializer"
     ],
     "fabric-datagen": [
-      "net.cobra.moreores.MoreOresDataGenerator"
+      "org.cobra.moreores.MoreOresDataGenerator"
     ]
   },
 	"mixins": [
