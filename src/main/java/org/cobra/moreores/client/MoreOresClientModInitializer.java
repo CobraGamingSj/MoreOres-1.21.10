@@ -1,11 +1,5 @@
 package org.cobra.moreores.client;
 
-import org.cobra.moreores.block.ModBlocks;
-import org.cobra.moreores.block.entity.ModBlockEntityType;
-import org.cobra.moreores.client.gui.screen.GemPurifierScreen;
-import org.cobra.moreores.client.gui.screen.ModScreenHandlerType;
-import org.cobra.moreores.client.render.block.entity.GemPurifierBlockEntityRenderer;
-import org.cobra.moreores.networking.ModS2CNetworks;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
@@ -13,11 +7,17 @@ import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.client.render.BlockRenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 import net.minecraft.client.render.entity.EntityRendererFactories;
-import org.cobra.moreores.client.gui.screen.*;
+import org.cobra.moreores.block.ModBlocks;
+import org.cobra.moreores.block.entity.ModBlockEntityType;
+import org.cobra.moreores.client.gui.screen.GemCrystallizerScreen;
+import org.cobra.moreores.client.gui.screen.GemPurifierScreen;
+import org.cobra.moreores.client.gui.screen.ModScreenHandlerType;
 import org.cobra.moreores.client.render.block.entity.GemCrystallizerBlockEntityRenderer;
+import org.cobra.moreores.client.render.block.entity.GemPurifierBlockEntityRenderer;
 import org.cobra.moreores.client.render.item.entity.GemArrowEntityRenderer;
 import org.cobra.moreores.client.render.item.model.GemArrowEntityModel;
 import org.cobra.moreores.entity.ModEntityType;
+import org.cobra.moreores.networking.ModS2CNetworks;
 
 public class MoreOresClientModInitializer implements ClientModInitializer {
     @Override
